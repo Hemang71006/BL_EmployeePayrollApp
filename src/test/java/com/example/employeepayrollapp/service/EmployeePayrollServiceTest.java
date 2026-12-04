@@ -1,4 +1,3 @@
-
 package com.example.employeepayrollapp.service;
 
 // Import DTO for creating test employee details
@@ -67,5 +66,67 @@ class EmployeePayrollServiceTest {
 
         // Verify that the updated salary is correct
         assertEquals(60000, employee.getSalary());
+    }
+
+    // Test that createEmployee returns a new instance on every call
+    @Test
+    void givenTwoCreateCalls_whenInvoked_thenReturnDistinctInstances() {
+
+        EmployeeDTO employeeDTO = new EmployeeDTO("Hemang", 50000);
+
+        // Create two employees with the same DTO
+        EmployeePayrollData first =
+                employeePayrollService.createEmployee(employeeDTO);
+        EmployeePayrollData second =
+                employeePayrollService.createEmployee(employeeDTO);
+
+        // Verify they are not the same object instance
+        assertNotSame(first, second);
+    }
+
+    // Test createEmployee with different employee details
+    @Test
+    void givenDifferentDTO_whenCreateEmployee_thenReturnDifferentDetails() {
+
+        // Create DTO with different employee details
+        EmployeeDTO employeeDTO = new EmployeeDTO("Rahul", 75000);
+
+        // Create the employee
+        EmployeePayrollData employee =
+                employeePayrollService.createEmployee(employeeDTO);
+
+        // Verify the different details are reflected
+        assertEquals("Rahul", employee.getName());
+        assertEquals(75000, employee.getSalary());
+    }
+
+    // Test updateEmployee with different employee details
+    @Test
+    void givenDifferentDTO_whenUpdateEmployee_thenReturnUpdatedDetails() {
+
+        // Create DTO with updated employee details
+        EmployeeDTO employeeDTO = new EmployeeDTO("Rahul", 80000);
+
+        // Call the service update method
+        EmployeePayrollData employee =
+                employeePayrollService.updateEmployee(employeeDTO);
+
+        // Verify the updated details are reflected
+        assertEquals("Rahul", employee.getName());
+        assertEquals(80000, employee.getSalary());
+    }
+
+    // Test that createEmployee returns an EmployeePayrollData instance
+    @Test
+    void givenEmployeeDTO_whenCreateEmployee_thenReturnEmployeePayrollDataType() {
+
+        EmployeeDTO employeeDTO = new EmployeeDTO("Hemang", 50000);
+
+        // Call the service method to create an employee
+        EmployeePayrollData employee =
+                employeePayrollService.createEmployee(employeeDTO);
+
+        // Verify the returned object is an EmployeePayrollData instance
+        assertTrue(employee instanceof EmployeePayrollData);
     }
 }
