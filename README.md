@@ -85,12 +85,15 @@ EmployeePayrollApp
 │   └── test
 │       └── java
 │           └── com.example.employeepayrollapp
+│               ├── controller
+│               │   └── EmployeePayrollControllerTest.java
 │               ├── dto
 │               │   └── EmployeeDTOTest.java
 │               ├── model
 │               │   └── EmployeePayrollDataTest.java
 │               ├── service
 │               │   └── EmployeePayrollServiceTest.java
+│               ├── DatabaseConfigurationTest.java
 │               └── EmployeePayrollAppApplicationTests.java
 │
 ├── pom.xml
@@ -284,8 +287,6 @@ Each use case is developed in its respective feature branch and merged into `dev
 ## Author
 
 **Hemang**
-
-Bridgelabz Java Training Project
 
 ## Repository
 
